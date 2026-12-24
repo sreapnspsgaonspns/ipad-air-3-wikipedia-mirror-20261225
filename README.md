@@ -22,6 +22,14 @@ site; the article text remains © its contributors under
 - The untouched supplied file is kept in this repository as
   [`source-snapshot.html`](source-snapshot.html) (same SHA-256, verified).
 
+Follow-up restoration (2026-12-25 Asia/Taipei): the reader then pointed
+out that the live mirror did not have the donate (donation) part. The
+fundraising banner was therefore restored into `index.html` from
+`source-snapshot.html` itself — see "Donation banner" below. The
+snapshot filename, SHA-256, saved timestamp and recovered revision
+1382946229 stated above are unchanged by this follow-up, and
+`source-snapshot.html` remains byte-identical.
+
 ## Recovery route — why `index.html` is a reconstruction
 
 The supplied snapshot was inspected before publishing. It contains the
@@ -63,6 +71,23 @@ No Wikipedia account was used and nothing was edited on Wikipedia.
   original inert stubs. Internal `/wiki/…` links were rewritten to
   absolute `https://en.wikipedia.org/wiki/…` links to the original
   article so they do not 404 under the Pages subpath.
+- Donation banner (restored in the follow-up): the
+  `<div id="centralNotice" class="cn-fundraising">` subtree was extracted
+  verbatim from `source-snapshot.html` (`#siteNotice`, 125,297 bytes
+  including its inline `<style>`) and inserted into the empty
+  `<div id="siteNotice"><!-- CentralNotice --></div>` placeholder in
+  `index.html`, in the same top-of-page `vector-sitenotice-container`
+  position above the article. Only the SingleFile markers
+  (`sf-unselected` ×2, `data-sf-url-selector` ×10) were stripped. Its
+  styles are self-contained — the only `url(...)` references are
+  `data:` URIs (a font and SVG icons) and the logos are inline SVG —
+  so there were no external or root-relative banner assets to localize
+  for the `github.io` subpath. Its destination links were preserved
+  exactly as absolute URLs from the source (`wikimediafoundation.org`,
+  `foundation.wikimedia.org`, Charity Navigator, Candid), except the
+  two links that are `href="#"` in the snapshot itself (“Where your
+  donation goes” and “I already donated”), which the original
+  CentralNotice JS filled in and which remain `#` here.
 
 ## Known limitations
 
@@ -74,8 +99,13 @@ No Wikipedia account was used and nothing was edited on Wikipedia.
   `thumb.wikimedia.org` (960px mockup).
 - One invisible 1×1 Wikimedia CentralAutoLogin `<noscript>` pixel
   still loads remotely; it has no visible content.
-- The donation banner present in the supplied snapshot is not part of
-  the reconstructed article page.
+- The restored donation banner looks as in the snapshot, but its
+  interactive parts (amount/frequency/payment form in its dialogs,
+  close button, “Maybe later”, amount buttons) need the original
+  CentralNotice JavaScript and are inert in this static mirror; they
+  were not faked. The two rating `<img>` logos inside its closed
+  dialogs have no `src` in the supplied snapshot and remain src-less
+  exactly as in the source (no request is made for them).
 - Interactivity that needs MediaWiki JavaScript (search suggestions,
   editing, login, collapsible-section animation) is not functional in
   this static mirror, by design.

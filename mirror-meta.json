@@ -12,5 +12,12 @@
   "recovered_revision_timestamp": "2026-10-31T03:39:28Z",
   "license": "CC BY-SA 4.0, Wikipedia contributors",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
-  "official_wikipedia": false
+  "official_wikipedia": false,
+  "donation_banner_restored": true,
+  "donation_banner_restored_at": "2026-12-25 Asia/Taipei (follow-up after initial publication; snapshot timestamp/sha256 and revision 1382946229 unchanged)",
+  "donation_banner_source": "source-snapshot.html: <div id=siteNotice> > <div id=centralNotice class=cn-fundraising> subtree, 125297 bytes including inline <style>; SingleFile sf-unselected/data-sf-url-selector markers stripped, otherwise verbatim",
+  "donation_banner_position": "index.html: replaced the empty <div id=\"siteNotice\"><!-- CentralNotice --></div> placeholder inside vector-sitenotice-container, at the top of the page above the article",
+  "donation_banner_assets": "self-contained in source: inline <style> with only data: url(...) references (font + SVG icons) and inline SVG logos; no external or root-relative banner assets to localize; 2 rating <img> inside closed dialogs have no src in the source and remain src-less",
+  "donation_banner_links": "preserved absolute as in source (wikimediafoundation.org, foundation.wikimedia.org, charitynavigator.org, app.candid.org); two href=\"#\" links in the source ('Where your donation goes', 'I already donated') remain #",
+  "donation_banner_interactivity": "non-functional without CentralNotice JS (amount buttons, form dialogs, close/Maybe later are inert); visible static text, inline styles and initial amount buttons are as in the snapshot"
 }
